@@ -1,0 +1,9 @@
+sample,condition,batch,sex,replicate
+sham_1,sham,B1,F,mouse_01
+sham_2,sham,B2,M,mouse_02
+sham_3,sham,B1,M,mouse_03
+sham_4,sham,B2,F,mouse_04
+tac_1,TAC,B1,F,mouse_05
+tac_2,TAC,B2,M,mouse_06
+tac_3,TAC,B1,M,mouse_07
+tac_4,TAC,B2,F,mouse_08

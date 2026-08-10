@@ -1,0 +1,5 @@
+peak_id	chrom	start	end	sham_mean	tac_mean	annotation
+peak_001	chr11	94900000	94900450	12	48	candidate_ECM_regulatory_region
+peak_002	chr1	100340000	100340380	30	32	stable_promoter_like
+peak_003	chr5	12345000	12345520	8	55	candidate_inflammatory_enhancer
+peak_004	chr2	178900000	178900410	40	20	closing_region

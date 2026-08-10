@@ -1,0 +1,11 @@
+cell,sample,condition,cell_type,total_counts,n_genes,mito_pct,Nppa,Col1a1,Pecam1,Ptprc
+C001,mouse_01,sham,Cardiomyocyte,12000,2800,28,30,0,0,0
+C002,mouse_01,sham,Fibroblast,4200,1600,8,0,22,0,0
+C003,mouse_02,sham,Endothelial,3800,1500,7,0,0,18,0
+C004,mouse_02,sham,Immune,3200,1300,9,0,0,0,20
+C005,mouse_05,TAC,Cardiomyocyte,13500,3000,31,95,0,0,0
+C006,mouse_05,TAC,Fibroblast,5100,1850,10,0,70,0,0
+C007,mouse_06,TAC,Endothelial,4000,1550,8,0,0,24,0
+C008,mouse_06,TAC,Immune,4500,1700,11,0,0,0,55
+C009,mouse_07,TAC,Fibroblast,9000,3100,12,0,62,0,18
+C010,mouse_08,TAC,LowQuality,600,180,55,1,1,0,0

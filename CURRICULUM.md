@@ -1,81 +1,200 @@
-# Complete ordered learning plan
+# Complete ordered learning plan - v2
 
-This curriculum is dependency-driven rather than textbook-driven. The uploaded 51-chapter roadmap remains the core, but prerequisites are inserted before the first analysis step that depends on them.
+The course is dependency-driven. The original 51 roadmap chapters remain intact, but prerequisite concepts are taught before they are needed.
 
-## Stage 0 - Orientation and study system
-Set up a learning repository. Use the rule: concept -> tiny exercise -> real file/code -> explain-back -> mastery gate.
+A suggested pace is **6-8 focused hours per week for about 5 months**. Move more slowly if you are learning programming at the same time.
 
-## Stage 1 - Molecular biology from zero
-Learn cells/tissues, DNA/genes/genomes, RNA/transcription/splicing, proteins/signaling, and chromatin/regulation.
+## Stage 0 - How to learn and work reproducibly
 
-**Gate:** narrate DNA -> RNA -> protein -> cell behavior and distinguish cell type from cell state.
+**Content:** Foundation F0
 
-## Stage 2 - Cardiac disease context
-Complete roadmap Chapters 1-5: heart function, MI/heart failure, TAC/sham/debanding, cardiac cell types, and molecular circuits.
+Learn the study loop, project organization, explain-back practice, and error logging.
 
-**Gate:** frame a cardiac omics question as a disease process occurring in specific cells through molecular programs.
+**Output:** a personal Git repository with README, notes, scripts, data folders, results, and `mistakes.md`.
 
-## Stage 3 - Sequencing, experimental design, statistics, and data structures
-Learn sequencing reads/libraries/barcodes/UMIs, reference builds and annotations, biological vs technical replicates, confounding, effect sizes, p-values/FDR, count distributions, matrices, metadata, sparsity, bias, and QC.
+**Gate:** explain why analysis decisions matter more than memorizing commands.
 
-**Gate:** inspect a count matrix plus metadata and identify the replicate, condition, batch, likely confounders, and inferential limits.
+## Stage 1 - Biology from zero
 
-## Stage 4 - Omics modalities and file literacy
-Complete roadmap Chapters 6-12 and the added omics landscape. Learn what RNA-seq, sc/snRNA-seq, ATAC-seq, proteomics, and metabolomics measure and how their files differ.
+**Content:** Foundations F1-F5
 
-**Gate:** for each modality, state measurement, matrix axes, major files, QC, limitations, and valid biological interpretations.
+- biological hierarchy: organ -> tissue -> cell type -> cell state -> molecule
+- DNA, genes, chromosomes, transcripts, exons, introns
+- RNA production, splicing, abundance, turnover
+- proteins, receptors, signaling, phosphorylation, transcription factors
+- chromatin, promoters, enhancers, motifs, accessibility
 
-## Stage 5 - Computing foundations
-Complete roadmap Chapters 13-16: shell, Git, Conda/Mamba, Python and R. Prioritize Python/pandas first while gaining enough R literacy for Bioconductor/DESeq2/Seurat.
+**Built-in labs:** bulk composition, molecular circuit
 
-**Gate:** inspect files at the command line, write a small data script, commit it, and recreate the software environment.
+**Gate:** narrate stimulus -> signaling -> regulation -> RNA/protein -> cell behavior and distinguish cell identity from state.
 
-## Stage 6 - Reproducible pipelines and compute
-Complete roadmap Chapters 17-20: Nextflow, nf-core, containers, and HPC/schedulers.
+## Stage 2 - Sequencing and experimental design
 
-**Gate:** run a documented test pipeline and explain processes, inputs, outputs, software isolation, resources, and scheduler execution.
+**Content:** Foundations F6-F8
 
-## Stage 7 - Bulk RNA-seq hands-on
-Revisit Chapter 7 using a real small dataset. Practice QC, count/metadata checks, design formulas, DESeq2 reasoning, effect sizes, adjusted p-values, MA/volcano plots, and pathway interpretation.
+- libraries, reads, FASTQ, paired-end sequencing, depth
+- cell/sample barcodes and UMIs
+- genome assemblies, GTF/GFF, BED/BAM/bigWig
+- gene identifiers and orthology
+- biological vs technical replicates
+- controls, batches, confounding, pairing, pseudoreplication
 
-**Gate:** produce a defensible differential-expression result and explain it without conflating significance, magnitude, or biological replication.
+**Built-in practice:** `bulk_counts.csv`, `bulk_metadata.csv`, `single_cell_toy.csv`, `atac_peaks.tsv`
 
-## Stage 8 - Single-cell and single-nucleus core
-Complete roadmap Chapters 8-9 and 21-32. Practice AnnData, QC, filtering, normalization, HVGs, PCA, neighbors, UMAP, clustering, marker genes, annotation, condition-specific DE, pseudobulk, and integration/batch correction.
+**Gate:** receive a count matrix + metadata and correctly identify the experimental unit, condition, batch structure, and major design risks.
 
-**Gate:** take a small single-cell dataset through a basic Scanpy workflow and justify each decision biologically and statistically.
+## Stage 3 - Statistics and data structures
 
-## Stage 9 - Regulatory and ATAC analysis
-Revisit Chapter 10 and connect accessible chromatin, peaks, motifs, transcription factors, and peak-to-gene hypotheses.
+**Content:** Foundations F9-F11
 
-**Gate:** interpret an accessibility change without treating correlation or proximity as proof of regulation.
+- distributions, variance, sampling uncertainty
+- effect size, fold change, log2FC
+- p-values and what they do not mean
+- multiple testing and FDR
+- negative-binomial intuition for count data
+- matrices, metadata, joins, long/wide tables, sparse storage
+- measurement noise, bias, missingness, and QC
 
-## Stage 10 - Proteomics and metabolomics
-Revisit Chapters 11-12, focusing on RNA/protein discordance, missingness, quantitative scales, metabolism, sample handling, and pathway-level interpretation.
+**Built-in labs:** log2FC, multiple testing, matrix-cell interpretation, QC thresholds
 
-**Gate:** explain what these modalities add to transcriptomics and what measurement limitations remain.
+**Gate:** interpret a differential-expression row without conflating effect size, statistical evidence, and biological importance.
 
-## Stage 11 - Multi-omics integration
-Complete roadmap Chapters 33-41. Learn paired vs unpaired data, late/intermediate/early integration, CCA, MOFA+, scVI/totalVI/MultiVI, WNN, pathway enrichment, regulatory-program inference, cell-cell communication, and label transfer.
+## Stage 4 - Reproducibility, responsibility, and the omics landscape
 
-**Gate:** choose an integration strategy from the experimental design and list the validation checks required before trusting it.
+**Content:** Foundations F12-F13
 
-## Stage 12 - Visualization and scientific interfaces
-Complete roadmap Chapters 42-49. Learn plot choice, interpretation warnings, documentation, static vs server-backed apps, and how to expose precomputed results safely.
+- provenance, immutable raw data, environments, containers, privacy
+- genomics, methylomics, histone assays, CITE-seq, multiome, spatial omics
 
-**Gate:** design a data explorer that answers a biological question and prevents common over-interpretations.
+**Gate:** choose an omics modality from a biological question and state what it directly measures.
 
-## Stage 13 - End-to-end capstone and mastery
-Complete Chapters 50-51 and the entire roadmap mastery checklist. Select one public cardiac dataset and produce a reproducible mini-project with README, QC, analysis, figures, biological interpretation, limitations, and a static project page.
+## Stage 5 - Cardiac biological context
 
-**Gate:** receive an unfamiliar omics dataset, ask the right questions, choose valid analysis steps, connect findings to biology, state uncertainty, and make the work reproducible.
+**Content:** Original roadmap Chapters 1-5 + their new guided lessons
 
-## Optional extensions after the core
+- heart function
+- MI, HFrEF, HFpEF
+- TAC, sham, debanding
+- cardiac cell types
+- molecular circuits
 
-- Whole-genome/exome and variant analysis
-- DNA methylation and histone-modification assays
-- Spatial transcriptomics
-- CITE-seq and paired single-cell multiome
-- Workflow engineering beyond running nf-core
-- Statistical modeling and machine learning for high-dimensional biology
-- Dataset harmonization and atlas-scale reference mapping
+**Gate:** frame a cardiac disease question as a process occurring in particular cells through molecular programs.
+
+## Stage 6 - Omics modalities
+
+**Content:** Chapters 6-12 + guided lessons
+
+- bulk RNA-seq
+- scRNA-seq
+- snRNA-seq
+- ATAC-seq
+- proteomics
+- metabolomics
+
+**Gate:** for each modality, state the physical measurement, matrix axes, key files, QC issues, limitations, and valid biological claims.
+
+## Stage 7 - Computing foundations
+
+**Content:** Chapters 13-20 + guided lessons
+
+- Linux shell
+- Git
+- Conda/Mamba
+- Python and R
+- Nextflow
+- nf-core
+- containers
+- HPC/schedulers
+
+**Gate:** inspect files, run a small script, version the work, recreate an environment, and explain how a pipeline runs across samples.
+
+## Stage 8 - Bulk RNA-seq mini-project
+
+Return to Chapter 7 using a real public dataset after completing the toy exercises.
+
+**Deliverable:** README, sample metadata audit, QC summary, differential-expression table, MA/volcano plot, pathway analysis, and a short interpretation with limitations.
+
+## Stage 9 - Single-cell / single-nucleus analysis
+
+**Content:** Chapters 21-32 + guided lessons
+
+- AnnData/h5ad
+- QC/filtering
+- normalization
+- HVGs
+- PCA
+- UMAP
+- clustering
+- markers
+- annotation
+- pseudobulk differential expression
+- integration/batch correction
+
+**Built-in labs:** AnnData, QC, UMAP caution, pseudobulk, marker-panel annotation
+
+**Gate:** take a small dataset through a defensible Scanpy workflow and justify each decision biologically and statistically.
+
+## Stage 10 - Regulatory analysis
+
+**Content:** Chapter 10 revisited + Chapters 39-40 where relevant
+
+Learn peaks, motifs, TF programs, peak-to-gene links, enrichment, and evidence strength.
+
+**Gate:** write a regulatory hypothesis without turning correlation or proximity into causal proof.
+
+## Stage 11 - Proteomics and metabolomics
+
+**Content:** Chapters 11-12 revisited
+
+Focus on missingness, quantitative scales, RNA/protein discordance, metabolic state, sampling, and pathway interpretation.
+
+**Built-in lab:** RNA/protein discordance
+
+## Stage 12 - Multi-omics integration
+
+**Content:** Chapters 33-41 + guided lessons
+
+- paired versus unpaired data
+- early/intermediate/late integration
+- CCA
+- MOFA+
+- scVI / totalVI / MultiVI
+- WNN
+- pathways
+- regulatory programs
+- label transfer
+
+**Gate:** choose an integration strategy from the actual experimental design and write the validation checks required before trusting it.
+
+## Stage 13 - Visualization and scientific interfaces
+
+**Content:** Chapters 42-49 + guided lessons
+
+- scientific visualization
+- dashboards
+- Streamlit
+- Dash/Plotly
+- Shiny
+- HTML/CSS/JavaScript
+- APIs and static JSON
+- documentation and interpretation warnings
+
+**Gate:** design an explorer that answers a biological question without enabling invalid inference.
+
+## Stage 14 - Capstone and mastery
+
+**Content:** Chapters 50-51 + the complete original mastery checklist
+
+Choose a public cardiac omics dataset and produce:
+
+- study/design audit
+- reproducible environment
+- QC
+- analysis
+- figures/tables
+- pathway or multi-omics interpretation
+- limitations
+- README
+- static GitHub Pages project summarizing the work
+
+**Final gate:** receive an unfamiliar omics project and know what to ask, what to inspect, which method is defensible, what the result means, and what you still cannot claim.
