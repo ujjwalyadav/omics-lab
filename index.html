@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Interactive cardiac multi-omics bioinformatics learning path from biology foundations to single-cell and multi-omics analysis." />
+  <title>Omics Learning Lab</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">Ω</div>
+        <div>
+          <strong>Omics Learning Lab</strong>
+          <small>biology → data → interpretation</small>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#home" data-nav="home">Overview</a>
+        <a href="#path" data-nav="path">Ordered path</a>
+        <a href="#foundations" data-nav="foundations">Foundations</a>
+        <a href="#course" data-nav="course">PDF course</a>
+        <a href="#labs" data-nav="labs">Interactive labs</a>
+        <a href="#resources" data-nav="resources">Resources</a>
+        <a href="#mastery" data-nav="mastery">Mastery</a>
+        <a href="#glossary" data-nav="glossary">Glossary</a>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="mini-progress"><span id="sidebarProgress"></span></div>
+        <small id="sidebarProgressText">0% complete</small>
+        <a class="source-link" href="source/original-roadmap.pdf" target="_blank" rel="noopener">Open original PDF</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+        <div class="progress-wrap">
+          <span>Course progress</span>
+          <div class="progress"><span id="topProgress"></span></div>
+          <strong id="topProgressText">0%</strong>
+        </div>
+        <button class="ghost" id="resetProgressBtn" title="Reset local progress">Reset</button>
+      </header>
+      <div id="app" class="content" tabindex="-1"></div>
+    </main>
+  </div>
+
+  <noscript>This site needs JavaScript enabled for progress tracking and interactive exercises.</noscript>
+  <script src="assets/course-source.js"></script>
+  <script src="assets/learning-data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
